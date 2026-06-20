@@ -96,3 +96,23 @@ npm test
 
 Pure-function unit tests via the Node built-in runner (capped concurrency to
 stay light on constrained machines). No server boot, no database, no network.
+
+## Karpathy Eval Harness
+
+This repo exposes a narrow product-research contract for the VAT return engine:
+
+```bash
+npm run karpathy:list
+npm run karpathy:program -- vat-return-contract
+npm run karpathy:run -- vat-return-contract --best 0
+node scripts/check-vat-return-contract.mjs
+```
+
+The `vat-return-contract` eval uses `failing_checks` as a minimize metric and keeps
+the editable surface limited to `src/vatReturn.js`. It protects VAT line-number,
+rate-sanity, reconciliation, and validation behavior with focused read-only tests.
+
+The harness uses `@a1/ai` when installed, or a nearby `A1-AI-Core` checkout when
+present. In a clean clone it bootstraps the pinned public A1-AI-Core runner into
+the user cache; set `A1_AI_CORE_PATH` or `A1_AI_CORE_CACHE_DIR` to override that
+location for CI.
